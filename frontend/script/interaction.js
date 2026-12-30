@@ -22,9 +22,9 @@ const initStickynav = () => new Promise(resolve =>
     initStickynav: true,
   });
 
-  const handleResponse = ({ data }) =>
+  const handleResponse = ({ data, source }) =>
   {
-    if (data.initStickynav)
+    if (source === window.parent && data.initStickynav)
     {
       window.removeEventListener('message', handleResponse);
 

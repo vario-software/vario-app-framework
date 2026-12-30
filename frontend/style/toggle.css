@@ -3,30 +3,38 @@
 }
 
 .v-toggle input {
-  display: none;
-  cursor: pointer;
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .v-toggle input + label {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: top;
+  min-height: 1.4286em; /* 20px */
   cursor: pointer;
 }
 
 .v-toggle input + label::before {
   content: '';
-  display: inline-block;
+  flex: none;
   height: 1em; /* 14px */
   width: 2.2858em; /* 32px */
   opacity: 0.38;
-  border-radius: 0.5em /* 7px */;
-  vertical-align: middle;
-  background-color: currentcolor;
-  cursor: pointer;
-  margin-right: 0.3571em; /* 5px */
+  border-radius: 0.5em; /* 7px */
+  background-color: rgb(0 0 0);
+  margin-right: 0.5em; /* 7px */
   transition: background-color 150ms;
 }
 
+.v-dark .v-toggle input + label::before {
+  background-color: #fff;
+}
+
 .v-toggle input:checked + label::before {
+  opacity: 0.54;
   background-color: var(--v-secondary);
 }
 
@@ -34,27 +42,42 @@
   content: '';
   position: absolute;
   background-color: #fff;
-  border-radius: 50vh;
-  padding: 0.7143em; /* 10px */
-  top: -0.0714em; /* -1px */
+  border-radius: 50%;
+  width: 1.4286em; /* 20px */
+  height: 1.4286em; /* 20px */
+  top: calc(50% - 0.7143em); /* 10px */
   left: 0;
-  cursor: pointer;
-  margin-right: 0.3571em; /* 5px */
   box-shadow:
     0 3px 1px -2px rgb(0 0 0 / 20%),
     0 2px 2px 0 rgb(0 0 0 / 14%),
     0 1px 5px 0 rgb(0 0 0 / 12%);
-  outline: 0 solid rgb(0 0 0 / 6%);
+  outline: 0 solid rgb(0 0 0 / 12%);
   transition:
-    left 150ms cubic-bezier(0.4, 0, 0.2, 1),
-    outline 75ms cubic-bezier(0, 0, 0.2, 1);
+    left 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    outline 0.22s cubic-bezier(0, 0, 0.2, 1);
+}
+
+.v-dark .v-toggle input + label::after {
+  box-shadow: none;
+  outline-color: rgb(255 255 255 / 32%);
 }
 
 .v-toggle input:checked + label::after {
   left: 0.8571em; /* 12px */
   background-color: var(--v-secondary);
+  outline-color: color-mix(in srgb, var(--v-secondary) 12%, transparent);
 }
 
-.v-toggle:hover input + label::after {
-  outline-width: 0.2143em; /* 3px */
+.v-dark .v-toggle input:checked + label::after {
+  outline-color: color-mix(in srgb, var(--v-secondary) 32%, transparent);
+}
+
+.v-toggle input:focus-visible + label::after,
+.v-toggle:hover input:not(:disabled) + label::after {
+  outline-width: 0.3571em; /* 5px */
+}
+
+.v-toggle input:disabled + label {
+  opacity: 0.75;
+  cursor: not-allowed;
 }

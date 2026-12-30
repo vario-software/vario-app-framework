@@ -1,34 +1,82 @@
 .v-card {
-  box-shadow: 0 0 0.2857em rgb(0 0 0 / 20%) !important; /* 0 0 4px */
-  border-radius: var(--v-border-radius-card);
+  --v-card-ink: #25313b;
+  --v-card-line: #e2e8ec;
+
+  box-shadow: 0 0 0 1px var(--v-card-line), 0 3px 10px rgb(24 43 63 / 6%) !important;
+  border-radius: 15px;
   overflow: hidden;
   background-color: white;
 }
 
+.v-dark .v-card {
+  --v-card-ink: #edf2f4;
+  --v-card-line: #41474c;
+
+  background-color: var(--v-dark);
+}
+
+.v-uimode-barrierfree .v-card {
+  --v-card-ink: #fff;
+  --v-card-line: #aaa;
+}
+
 .v-card > .v-head {
   display: flex;
-  line-height: 2em; /* 28px */
-  letter-spacing: 0.0094em; /* 0.1316px */
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2857em 0.7143em; /* 4px 10px */
+  box-sizing: border-box;
+  min-height: 3.5714em; /* 50px */
+  margin-bottom: 0.6429em; /* 9px */
+  padding: 0.4286em 1em 0.4286em 1.1429em; /* 6px 14px 6px 16px */
+  border-bottom: 1px solid var(--v-card-line);
+}
+
+.v-card > .v-head > .v-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.875em; /* 30px */
+  height: 1.875em; /* 30px */
+  border-radius: 0.5625em; /* 9px */
+  font-size: 1.1429em; /* 16px */
+  color: color-mix(in srgb, var(--v-secondary) 55%, #172415);
+  background-color: color-mix(in srgb, var(--v-secondary) 14%, transparent);
+}
+
+.v-dark .v-card > .v-head > .v-icon {
+  color: color-mix(in srgb, var(--v-secondary) 58%, white);
+}
+
+.v-uimode-barrierfree .v-card > .v-head > .v-icon {
+  color: #fff;
 }
 
 .v-card > .v-head > .v-title {
-  color: var(--v-primary);
-  border-radius: var(--v-border-radius-card) 0 var(--v-border-radius-card) 0;
-  padding: 0.375em 1.125em; /* 6px 18px */
-  background-color: #e0e0e0;
+  max-width: 100%;
+  color: var(--v-card-ink);
   text-overflow: ellipsis;
   white-space: nowrap;
   overflow: hidden;
-  margin-bottom: 0.5625em; /* 9px */
-  font-size: 1.1429em; /* 18px */
+  font-size: 1.1429em; /* 16px */
+  font-weight: 600;
+  font-synthesis: none;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.v-card > .v-head > .v-icon + .v-title {
+  max-width: calc(100% - 2.5em); /* 40px */
 }
 
 .v-card > .v-head > .v-header {
   display: inherit;
-  flex: 1 0 auto;
-  padding: 0 1.1429em 0.3571em 0.5714em; /* 0 16px 5px 8px */
+  flex: 1 1 max-content;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
+  min-width: 0;
 }
 
 .v-card > .v-content:not(.v-no-padding) {

@@ -1,3 +1,4 @@
+const { validateOfflineToken } = require('#backend/utils/token.js');
 const HttpError = require('#backend/utils/httpError.js');
 
 class OfflineToken
@@ -39,6 +40,19 @@ class OfflineToken
   async set(tenant, offlineToken)
   {
     this.#assertTenant(tenant);
+
+    try
+    {
+      await validateOfflineToken(offlineToken, tenant);
+    }
+    catch
+    {
+      throw new HttpError(
+        'INVALID_OFFLINE_TOKEN',
+        400,
+        'backend/modules/offlineToken',
+      );
+    }
 
     this.app.accessToken.delete(tenant);
 

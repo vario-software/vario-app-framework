@@ -1,8 +1,8 @@
 import { receiveMain } from './communication.js';
-import { uimode } from './parameters.js';
+import { uimode, isDark } from './parameters.js';
 
 let corporateDesign = null;
-let dark = uimode === 'dark';
+let dark = isDark(uimode);
 let appliedVariables = [];
 
 const applyVariables = () =>
@@ -31,7 +31,7 @@ const initCorporateDesign = () =>
     {
       if (data.key === 'uimode')
       {
-        dark = data.value === 'dark';
+        dark = isDark(data.value);
 
         applyVariables();
       }

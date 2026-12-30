@@ -160,18 +160,32 @@ const Migrator = class
       return eavGroup;
     },
 
-    removeDataFromEavGroup: async (groupKey, attributeKeys) =>
+    removeDataFromEavGroup: async (groupKey, attributeKeys, entities) =>
     {
-      const eavGroup = await this.ApiAdapter.eav.removeDataFromGroup(groupKey, attributeKeys);
+      const removed = await this.ApiAdapter.eav.removeDataFromGroup(groupKey, attributeKeys, entities);
 
       const hasAttributeKeys = Array.isArray(attributeKeys) && attributeKeys.length > 0;
-      const logMessage = hasAttributeKeys
-        ? `Data for the specified attributes (${attributeKeys.join(', ')}) in EAV group "${groupKey}" was successfully removed.\n`
-        : `All data from EAV group "${groupKey}" was successfully removed.\n`;
+      const scope = Array.isArray(entities) && entities.length > 0
+        ? ` for entities (${entities.join(', ')})`
+        : '';
+      let logMessage;
+
+      if (!removed)
+      {
+        logMessage = `None of the specified attributes (${attributeKeys.join(', ')}) exist in EAV group "${groupKey}", nothing was removed.\n`;
+      }
+      else if (hasAttributeKeys)
+      {
+        logMessage = `Data for the specified attributes (${attributeKeys.join(', ')}) in EAV group "${groupKey}"${scope} was successfully removed.\n`;
+      }
+      else
+      {
+        logMessage = `All data from EAV group "${groupKey}"${scope} was successfully removed.\n`;
+      }
 
       await this.methods.log(logMessage);
 
-      return eavGroup;
+      return removed;
     },
 
     createTextEnumGroup: async textEnumGroup =>
@@ -606,23 +620,35 @@ const Migrator = class
         scriptModuleRef = { id: scriptModule.id };
       }
 
-      const existingProxyId = await this.methods.getAppScriptingTriggerId(name);
-
-      if (!existingProxyId)
+      // The proxy only shows the module under App › Skripte; failing on it (e.g. missing scripting license) must not keep the import preset from being set.
+      try
       {
-        await this.ApiAdapter.fetch(
-          `/community/${this.app.version}/cmn/system/app-scripting-proxy`,
-          {
-            method: 'POST',
-            body: {
-              appIdentifier: this.app.client.appIdentifier,
-              triggerId: name,
-              scriptModuleRef,
-            },
-          },
-        );
+        const existingProxyId = await this.methods.getAppScriptingTriggerId(name);
 
-        await this.methods.log(`App-Script-Proxy for "${name}" successfully created\n`);
+        if (!existingProxyId)
+        {
+          await this.ApiAdapter.fetch(
+            `/community/${this.app.version}/cmn/system/app-scripting-proxy`,
+            {
+              method: 'POST',
+              body: {
+                appIdentifier: this.app.client.appIdentifier,
+                triggerId: name,
+                scriptModuleRef,
+              },
+            },
+          );
+
+          await this.methods.log(`App-Script-Proxy for "${name}" successfully created\n`);
+        }
+        else
+        {
+          await this.methods.linkImportScriptProxyToModule(name, existingProxyId, scriptModuleRef);
+        }
+      }
+      catch (error)
+      {
+        await this.methods.log(`App-Script-Proxy for "${name}" could not be created or linked, the import preset is set anyway\n\n${formatMigrationError(error)}`, 'WARNING');
       }
 
       if (existingInlineScript && await checkLicense('scripting_license', true))
@@ -654,6 +680,34 @@ const Migrator = class
       }
 
       return scriptModuleRef;
+    },
+
+    // The import runs the module its preset points to, never the proxy: a proxy detached from it only shows a copy.
+    linkImportScriptProxyToModule: async (name, proxyId, scriptModuleRef) =>
+    {
+      const { data: proxy } = await this.ApiAdapter.fetch(
+        `/community/${this.app.version}/cmn/system/app-scripting-proxy/${proxyId}`,
+        { method: 'GET' },
+      );
+
+      if (String(proxy?.scriptModuleRef?.id) === String(scriptModuleRef.id))
+      {
+        return;
+      }
+
+      await this.ApiAdapter.fetch(
+        `/community/${this.app.version}/cmn/system/app-scripting-proxy/${proxyId}`,
+        {
+          method: 'PUT',
+          body: {
+            ...proxy,
+            script: null,
+            scriptModuleRef,
+          },
+        },
+      );
+
+      await this.methods.log(`App-Script-Proxy for "${name}" linked to its script module again, its detached script never ran on import and was discarded\n`, 'WARNING');
     },
 
     addAppScriptingTrigger: async (triggerId, script) =>

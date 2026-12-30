@@ -16,6 +16,9 @@ const permissions = parameters.get('permissions');
 
 const additionalPayload = parameters.get('additionalPayload');
 
+// The accessible mode is dark in the ERP as well
+const isDark = mode => mode === 'dark' || mode === 'barrierfree';
+
 export {
   appIdentifier,
   integrationId,
@@ -30,4 +33,6 @@ export {
   permissions,
 
   additionalPayload,
+
+  isDark,
 };

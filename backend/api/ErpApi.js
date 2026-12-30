@@ -110,7 +110,7 @@ class ErpApi extends Api
       }
 
       const offlineToken = await this.app.offlineToken.get(tenant);
-      const { iss } = await validateOfflineToken(offlineToken);
+      const { iss } = await validateOfflineToken(offlineToken, tenant);
 
       const domain = iss.replace('https://sso.', '').split('/')[0];
       const baseUrl = `https://${tenant}.${domain}`;

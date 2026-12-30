@@ -1,3 +1,5 @@
+import { receiveMain } from './communication.js';
+
 let appToken;
 
 const initAppTokenHandling = () =>
@@ -6,12 +8,14 @@ const initAppTokenHandling = () =>
 
   appToken = url.searchParams.get('appToken');
 
-  window.addEventListener('message', ({ data }) =>
-  {
-    if (data.appToken)
+  receiveMain({
+    appToken: token =>
     {
-      appToken = data.appToken;
-    }
+      if (token)
+      {
+        appToken = token;
+      }
+    },
   });
 };
 

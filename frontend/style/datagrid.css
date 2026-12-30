@@ -1,3 +1,13 @@
+.v-datagrid {
+  overflow-x: auto;
+}
+
+.v-datagrid > .v-head,
+.v-datagrid > .v-foot {
+  position: sticky;
+  left: 0;
+}
+
 .v-datagrid > .v-head {
   padding: 0.5714em 1.1429em; /* 8px 16px */
   display: flex;
@@ -20,29 +30,46 @@
   text-align: right;
   font-weight: 400;
   font-size: 0.8571em; /* 12px */
-  line-height: 3.5em; /* 42px */
+  line-height: 3.4167em; /* 41px */
   padding: 0.3334em 1.1667em 0.3334em 1.3334em; /* 4px 14px 4px 16px */
   border-top: 1px solid rgb(0 0 0 / 12%);
   color: #666;
 }
 
+.v-dark .v-datagrid > .v-foot {
+  border-color: rgb(255 255 255 / 28%);
+  color: #aaa;
+}
+
+.v-uimode-barrierfree .v-datagrid > .v-foot {
+  color: #fff;
+}
+
 .v-datagrid > table {
   width: 100%;
   border-spacing: 0;
-  border-collapse: collapse;
 }
 
 .v-datagrid > table > thead > tr > th,
 .v-datagrid > table > tbody > tr > td {
   position: relative;
-  line-height: 4.1669em; /* 50px */
-  font-size: 0.8571em; /* 12px */
-  padding: 0;
-  text-align: center;
+  box-sizing: border-box;
+  height: 3.8462em; /* 50px */
+  line-height: 1.5;
+  font-size: 0.9286em; /* 13px */
+  padding: 0 0.7692em; /* 0 10px */
+  text-align: left;
+}
+
+.v-datagrid > table > thead > tr {
+  background: var(--v-secondary);
 }
 
 .v-datagrid > table > thead > tr > th {
-  background: var(--v-secondary);
+  height: 4.1667em; /* 50px */
+  padding: 0 0.8333em; /* 0 10px */
+  font-size: 0.8571em; /* 12px */
+  background: inherit;
   font-weight: 500;
   color: var(--v-on-secondary, #fff);
 }
@@ -59,6 +86,14 @@
   pointer-events: none;
 }
 
+.v-dark .v-datagrid > table > tbody > tr:hover > td::before {
+  background: rgb(255 255 255 / 7%);
+}
+
 .v-datagrid > table > tbody > tr:nth-child(2n) > td {
   background: rgb(0 0 0 / 6%);
+}
+
+.v-dark .v-datagrid > table > tbody > tr:nth-child(2n) > td {
+  background: rgb(255 255 255 / 5%);
 }

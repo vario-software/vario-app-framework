@@ -24,9 +24,21 @@ body {
   line-height: 1.5em;
   padding: 0.7143em; /* 10px | to fit exact distance in the app */
   margin: 0;
-  color: var(--v-primary);
+  color: #000;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overscroll-behavior-x: none; /* prevent scroll bounce effect */
   background:#fff;
+}
+
+/* transparent, the ERP page or dialog behind the iframe provides the background */
+.v-dark {
+  color: #fff;
+  background: transparent;
+}
+
+.v-uimode-barrierfree {
+  font-weight: bold;
 }
 
 .text-center{
@@ -36,6 +48,16 @@ body {
 .text-grey{
   color: rgb(0 0 0 / 60%) !important;
   text-decoration-color: rgb(0 0 0 / 60%) !important;
+}
+
+.v-dark .text-grey{
+  color: rgb(255 255 255 / 70%) !important;
+  text-decoration-color: rgb(255 255 255 / 70%) !important;
+}
+
+.v-uimode-barrierfree .text-grey{
+  color: #fff !important;
+  text-decoration-color: #fff !important;
 }
 
 .text-white{

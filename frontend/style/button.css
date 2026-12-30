@@ -1,6 +1,7 @@
 .v-button {
   display: flex;
   align-items: center;
+  justify-content: center;
   position: relative;
   border: 1px solid lightgrey;
   border-radius: var(--v-border-radius-button);
@@ -9,21 +10,15 @@
   padding: 0.2857em 1.1429em; /* 4px 16px */
   font-family: inherit;
   line-height: 1.715em; /* 24px */
-  color: var(--v-accent);
+  color: var(--v-primary);
   cursor: pointer;
   min-height: 2.572em; /* 36px */
   vertical-align: middle;
   font-size: inherit;
-  transition: background 0.6s;
-  background: transparent radial-gradient(circle, transparent 1%, white 1%) center/14000%;
+  background: transparent;
 }
 
-.v-button:not(:disabled):active {
-  background-color: color-mix(in srgb, var(--v-accent), transparent 60%);
-  background-size: 100%;
-  transition: background 0s;
-}
-
+.v-button::before,
 .v-button::after {
   content: '';
   display: block;
@@ -31,14 +26,30 @@
   inset: 0;
   border-radius: inherit;
   opacity: 0;
+  pointer-events: none;
+}
+
+.v-button::before {
+  background: radial-gradient(circle, currentcolor 10%, transparent 10.1%) center/1000% no-repeat;
+  transition: background-size 0.4s, opacity 0.6s;
+}
+
+.v-button:not(:disabled):active::before {
+  background-size: 0%;
+  opacity: 0.2;
+  transition: background-size 0s, opacity 0s;
+}
+
+.v-button::after {
   background-color: currentcolor;
   transition: opacity 0.15s cubic-bezier(0.25, 0.8, 0.5, 1);
 }
 
-.v-button:hover::after {
+.v-button:not(:disabled):hover::after {
   opacity: 0.1;
 }
 
+.v-button:focus-visible::after,
 .v-button:not(:disabled):active::after {
   opacity: 0.14;
 }
@@ -47,8 +58,29 @@
   margin-right: 0.3333em; /* 6px */
 }
 
+.v-button.v-icon-only {
+  border: 0;
+  color: inherit;
+}
+
+.v-button.v-icon-only > .v-icon {
+  font-size: 1.7143em; /* 24px */
+}
 
 .v-button:disabled {
-  opacity: 0.6;
+  opacity: 0.7;
   cursor: not-allowed;
+}
+
+.v-dark .v-button {
+  color: #fff;
+}
+
+.v-dark .v-button:not(:disabled):hover::after {
+  opacity: 0.14;
+}
+
+.v-dark .v-button:focus-visible::after,
+.v-dark .v-button:not(:disabled):active::after {
+  opacity: 0.2;
 }

@@ -1,0 +1,132 @@
+.v-chip {
+  --v-chip-tone: #757575;
+  --v-chip-ink: 55%; /* share of the tone in the text color, light tones need less */
+  --v-chip-surface: #fff;
+  --v-chip-color: color-mix(in srgb, var(--v-chip-tone) var(--v-chip-ink), #000);
+  --v-chip-fill: color-mix(in srgb, var(--v-chip-tone) 14%, var(--v-chip-surface));
+  --v-chip-fill-hover: color-mix(in srgb, var(--v-chip-tone) 22%, var(--v-chip-surface));
+  --v-chip-line: color-mix(in srgb, var(--v-chip-tone) 18%, transparent);
+  --v-chip-line-strong: color-mix(in srgb, var(--v-chip-tone) 45%, transparent);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: calc(2em + 2px);
+  margin: 3px 4px;
+  padding: 0 0.95em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--v-chip-fill);
+  box-shadow: inset 0 0 0 0.5px var(--v-chip-line);
+  color: var(--v-chip-color);
+  font-family: inherit;
+  font-size: 0.9286em; /* 13px */
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: middle;
+  transition: background-color 0.18s ease-out, transform 0.18s ease-out;
+}
+
+.v-dark .v-chip {
+  --v-chip-surface: #1d1d1d;
+  --v-chip-color: color-mix(in srgb, var(--v-chip-tone) 40%, #fff);
+  --v-chip-fill: color-mix(in srgb, var(--v-chip-tone) 24%, var(--v-chip-surface));
+  --v-chip-fill-hover: color-mix(in srgb, var(--v-chip-tone) 34%, var(--v-chip-surface));
+  --v-chip-line: color-mix(in srgb, var(--v-chip-tone) 26%, transparent);
+  --v-chip-line-strong: color-mix(in srgb, var(--v-chip-tone) 60%, transparent);
+}
+
+.v-chip.v-secondary {
+  --v-chip-tone: var(--v-secondary);
+  --v-chip-ink: 40%;
+}
+
+.v-chip.v-accent {
+  --v-chip-tone: var(--v-accent);
+}
+
+.v-chip.v-positive {
+  --v-chip-tone: var(--v-positive);
+  --v-chip-ink: 45%;
+}
+
+.v-chip.v-negative {
+  --v-chip-tone: var(--v-negative);
+}
+
+.v-chip.v-warning {
+  --v-chip-tone: var(--v-warning);
+  --v-chip-ink: 40%;
+}
+
+.v-chip.v-info {
+  --v-chip-tone: var(--v-info);
+}
+
+.v-chip > .v-icon {
+  flex: none;
+  font-size: 1.1em;
+}
+
+.v-chip.v-dense {
+  height: calc(1.5em + 4px);
+  margin: 2px 4px;
+  padding: 0 0.7em;
+  font-size: 0.8571em; /* 12px */
+}
+
+.v-chip.v-outline {
+  background: var(--v-chip-surface);
+  box-shadow: inset 0 0 0 1px var(--v-chip-line-strong);
+}
+
+button.v-chip {
+  cursor: pointer;
+}
+
+button.v-chip:not(.v-selected):hover {
+  background: var(--v-chip-fill-hover);
+}
+
+button.v-chip:active {
+  transform: scale(0.97);
+}
+
+button.v-chip:focus-visible {
+  outline: 2px solid var(--v-secondary);
+  outline-offset: 2px;
+}
+
+.v-chip.v-selected {
+  background: #1f211e;
+  box-shadow: none;
+  color: #fff;
+}
+
+.v-dark .v-chip.v-selected {
+  background: #f1f2ef;
+  color: #1d1d1d;
+}
+
+.v-tag {
+  gap: 0.5em; /* 6px */
+}
+
+.v-tag::before {
+  content: '';
+  flex: none;
+  width: 0.5833em; /* 7px */
+  height: 0.5833em; /* 7px */
+  border-radius: 50%;
+  background: var(--v-chip-tone);
+  box-shadow: inset 0 0 0 0.5px rgb(127 127 127 / 45%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-chip {
+    transition: none;
+  }
+}

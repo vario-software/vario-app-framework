@@ -85,18 +85,35 @@ const Eav = class
     return true;
   };
 
-  removeDataFromGroup = async function (groupKey, attributeKeys = [])
+  // eslint-disable-next-line default-param-last
+  removeDataFromGroup = async function (groupKey, attributeKeys = [], entities)
   {
     const eavGroup = await this.getGroup(groupKey);
     const app = getApp();
 
     const attributeId = attributeKeys
       .map(attrKey => eavGroup.attributes?.find(({ key }) => key === attrKey)?.id)
-      .filter(id => id !== null || id !== undefined);
+      .filter(id => id !== null && id !== undefined);
+
+    // Without attributeId the ERP purges the whole group, so keys that no longer exist must not widen the purge.
+    if (attributeKeys.length > 0 && attributeId.length === 0)
+    {
+      return false;
+    }
+
+    // Unfiltered on purpose: the ERP rejects entities the group is not attached to.
+    const body = { entities: Array.isArray(entities) ? entities : eavGroup.entities };
+
+    // Omit attributeId to remove all of the group's attribute data for the target entities (mirrors
+    // deleteGroup); include it to limit the purge to specific attributes.
+    if (attributeId.length > 0)
+    {
+      body.attributeId = attributeId;
+    }
 
     await this.ApiAdapter.fetch(`/community/${app.version}/cmn/eav-groups/${eavGroup.id}/remove-data`, {
       method: 'POST',
-      body: JSON.stringify({ entities: eavGroup.entities, attributeId }),
+      body: JSON.stringify(body),
     });
 
     return true;

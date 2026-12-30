@@ -1,0 +1,109 @@
+.v-segmented {
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgb(0 0 0 / 6%);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.v-dark .v-segmented {
+  background: rgb(255 255 255 / 9%);
+}
+
+.v-segmented > input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.v-segmented > label {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0 16px;
+  border-radius: 9px;
+  color: #555952;
+  font-size: 0.9286em; /* 13px */
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.18s ease-out;
+}
+
+.v-dark .v-segmented > label {
+  color: #b9bdb5;
+}
+
+.v-segmented > input:not(:disabled) + label:hover,
+.v-segmented > input:checked + label {
+  color: #1f211e;
+}
+
+.v-dark .v-segmented > input:not(:disabled) + label:hover,
+.v-dark .v-segmented > input:checked + label {
+  color: #f1f2ef;
+}
+
+.v-segmented > input:checked + label {
+  background: #fff;
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 6%), 0 1px 2px rgb(0 0 0 / 8%), 0 3px 8px rgb(0 0 0 / 10%);
+}
+
+.v-dark .v-segmented > input:checked + label {
+  background: #555753;
+  box-shadow: 0 0 0 0.5px rgb(255 255 255 / 8%), 0 2px 6px rgb(0 0 0 / 40%);
+}
+
+.v-segmented > input:focus-visible + label {
+  outline: 2px solid var(--v-secondary);
+}
+
+.v-segmented:not(:has(input:enabled)),
+.v-segmented:has(input:enabled) > input:disabled + label {
+  opacity: 0.55;
+}
+
+.v-segmented > input:disabled + label {
+  cursor: default;
+}
+
+.v-segmented > label > .v-icon {
+  font-size: 1em;
+}
+
+.v-segmented.v-dense {
+  border-radius: 10px;
+}
+
+.v-segmented.v-dense > label {
+  height: 24px;
+  padding: 0 11px;
+  border-radius: 7px;
+  font-size: 0.8571em; /* 12px */
+}
+
+.v-segmented.v-spread {
+  display: flex;
+  width: 100%;
+}
+
+.v-segmented.v-spread > label {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-segmented > label {
+    transition: none;
+  }
+}

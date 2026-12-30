@@ -7,7 +7,42 @@ const KEEP_ALIVE_MARGIN = 2 * 60 * 1000;
 const KEEP_ALIVE_MIN_DELAY = 60 * 1000;
 const KEEP_ALIVE_MAX_DURATION = 60 * 60 * 1000;
 
-function validateOfflineToken(offlineToken)
+const DEFAULT_SSO_HOSTS = [
+  'sso.vario.cloud',
+  'sso.stage-vario.cloud',
+  'sso.dev-vario.cloud',
+  'sso.ops-vario.cloud',
+];
+
+function getSsoHosts()
+{
+  const hosts = (process.env.SSO_HOSTS || '').split(',').map(host => host.trim()).filter(Boolean);
+
+  return hosts.length ? hosts : DEFAULT_SSO_HOSTS;
+}
+
+// The issuer decides where the client secret is sent and which ERP is called.
+function isTrustedIssuer(iss, tenant)
+{
+  if (typeof iss !== 'string')
+  {
+    return false;
+  }
+
+  return getSsoHosts().some(host =>
+  {
+    const realms = `https://${host}/realms/`;
+
+    if (tenant)
+    {
+      return iss === `${realms}${tenant}`;
+    }
+
+    return iss.startsWith(realms) && /^[\w-]+$/.test(iss.slice(realms.length));
+  });
+}
+
+function validateOfflineToken(offlineToken, tenant)
 {
   return new Promise((resolve, reject) =>
   {
@@ -24,7 +59,7 @@ function validateOfflineToken(offlineToken)
     {
       const payload = decodeJwt(offlineToken);
 
-      const { azp } = payload;
+      const { azp, iss } = payload;
       const { clientId } = app.client;
 
       if (!azp || azp !== clientId)
@@ -33,11 +68,19 @@ function validateOfflineToken(offlineToken)
         return;
       }
 
+      if (!isTrustedIssuer(iss, tenant))
+      {
+        console.log('Offline token issuer is not trusted', JSON.stringify(iss));
+        reject();
+        return;
+      }
+
       resolve(payload);
     }
-    catch (error)
+    catch
     {
       console.log('cannot decodeJwT');
+      reject();
     }
   });
 }

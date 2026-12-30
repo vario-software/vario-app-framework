@@ -1,5 +1,5 @@
 import { sendMain, receiveMain } from './communication.js';
-import { uimode, detailDatagridTable } from './parameters.js';
+import { uimode, detailDatagridTable, isDark } from './parameters.js';
 
 const sharedSettings = { uimode, detailDatagridTable };
 
@@ -29,14 +29,10 @@ const initSharedSettings = () =>
 
 const initUIMode = () =>
 {
-  if (sharedSettings.uimode === 'dark')
-  {
-    window.document.body.classList.add('v-dark');
-  }
-  else
-  {
-    window.document.body.classList.remove('v-dark');
-  }
+  const { classList } = window.document.body;
+
+  classList.toggle('v-dark', isDark(sharedSettings.uimode));
+  classList.toggle('v-uimode-barrierfree', sharedSettings.uimode === 'barrierfree');
 };
 
 export { initSharedSettings, transferSettings, sharedSettings };
